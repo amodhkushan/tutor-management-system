@@ -38,7 +38,7 @@ The Tutor Management System provides an intuitive administrative interface to ma
 - **Record Search (`Find`)**: Instantly query specific tutor records by Staff Number/ID.
 - **Profile Updates (`Edit`)**: Retrieve existing tutor details and securely update their personal and employment information.
 - **Record Removal (`Delete`)**: Search and remove outdated or inactive tutor profiles from the database.
-- **Responsive UI**: Modern user interface styled using Bootstrap 5 and Bootstrap Icons with carousel highlights on the landing page.
+- **Responsive UI**: Modern user interface styled using Bootstrap 5 and Bootstrap Icons with clean navigation and hero layout.
 
 ---
 
@@ -56,7 +56,7 @@ The Tutor Management System provides an intuitive administrative interface to ma
 
 ```text
 tutor_management_system/
-├── index.php                      # Landing page with navigation and hero carousel
+├── index.php                      # Landing page with navigation and hero banner
 ├── Config/
 │   └── DBConnection.php           # Database connection class (MySQLi)
 ├── database/
@@ -134,7 +134,7 @@ Before running the application, ensure your environment meets the following requ
 ## 💡 Usage Guide
 
 - **Home Page**: Navigate to `index.php` to view the welcome dashboard and institutional highlights.
-- **Adding a Tutor**: Click **Add New Tutor** from the navigation bar or directory to register a new staff member.
+- **Adding a Tutor**: Click **Add New Tutor** or navigate to `src/Views/input_form.php` to register a new staff member.
 - **Viewing All Tutors**: Navigate to the Tutor List (`src/Views/allTutors.php`) to see all active records.
 - **Searching Tutors**: Use the **Search** feature (`src/Views/searchTutor.php`) to look up details by Staff Number.
 - **Updating Records**: Use the **Edit Tutor** interface (`src/Views/updateTutor.php`) to modify existing staff entries.
@@ -145,15 +145,15 @@ Before running the application, ensure your environment meets the following requ
 ## 🖼️ Screenshots
 
 *(Placeholder for UI screenshots)*
-- **Landing Page**: `[Screenshot: Landing Page with Navigation & Carousel]`
+- **Landing Page**: `[Screenshot: Landing Page with Navigation & Hero Section]`
 - **Tutor Directory**: `[Screenshot: Responsive Bootstrap Table of Tutors]`
 - **Add Tutor Form**: `[Screenshot: Registration Form with Validation]`
 
 ---
 
-## 🔒 Security & Operational Notes
+## 🔒 Security & Best Practices
 
-- **Prepared Statements**: Database insertions and deletions utilize MySQLi prepared statements to protect against SQL injection vulnerabilities.
+- **Prepared Statements**: Database insertions, updates, and deletions utilize MySQLi prepared statements (`prepare()` and `bind_param()`) to protect against SQL injection vulnerabilities.
 - **Input Sanitization**: User inputs are validated both client-side via JavaScript (`public/assets/js/validation.js`) and server-side within controllers.
 - **Production Deployment**: For production environments, ensure error reporting is disabled in `php.ini`, change default database passwords, and configure HTTPS.
 

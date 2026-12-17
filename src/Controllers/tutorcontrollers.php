@@ -4,7 +4,7 @@ require_once __DIR__ . '/../Models/tutormodel.php';
 
 class tutorcontroller
 {
-    private $tutormodel;
+    private tutormodel $tutormodel;
 
     public function fetchAllTutors()
     {
@@ -16,9 +16,15 @@ class tutorcontroller
         $this->tutormodel = new tutormodel();
     }
 
-    public function getTutorById($tNumber)
+    public function getTutorById(string $tNumber): ?array
     {
-        return $this->tutormodel->fetch_single($tNumber);
+        foreach ($this->tutormodel->fetch() as $tutor) {
+            if (isset($tutor['snum']) && (string) $tutor['snum'] === (string) $tNumber) {
+                return $tutor;
+            }
+        }
+
+        return null;
     }
 
     public function formSubmit()
@@ -42,12 +48,30 @@ class tutorcontroller
         }
     }
 
+    public function updateTutor()
+    {
+        if (isset($_POST['snum'], $_POST['name'], $_POST['addr'], $_POST['email'], $_POST['doe'])) {
+            $this->tutormodel->updateTutor(
+                $_POST['snum'],
+                $_POST['name'],
+                $_POST['addr'],
+                $_POST['email'],
+                $_POST['doe']
+            );
+
+            echo "<script>alert('Tutor Updated Successfully');</script>";
+            echo "<script>window.location.href='../../src/Views/allTutors.php';</script>";
+        } else {
+            echo "<script>alert('empty');</script>";
+            echo "<script>window.location.href='src/Views/allTutors.php';</script>";
+        }
+    }
 
     public function deleteTutor($snum)
     {
         if ($this->tutormodel->deleteTutor("$snum")) {
             echo "<script>alert('Tutor Deleted Successfully');</script>";
-            echo "<script>window.location.href='..Views/allTutors.php';</script>";
+            echo "<script>window.location.href='../../src/Views/allTutors.php';</script>";
         }
     }
 }
@@ -66,7 +90,7 @@ if (isset($_POST['update-tutor'])) {
 if (isset($_POST['delete-tutor'])) {
 
     $snum = $_POST['snum'];
-    
+
     if (isset($_POST['snum'])) {
         $snum = $_POST['snum'];
     }

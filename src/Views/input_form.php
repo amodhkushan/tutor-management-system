@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../../public/assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Add Tutors</title>
 </head>
 
 <body class="bg-light">
@@ -34,13 +34,13 @@
 
                     <label for="snum" class="form-label"><b>Staff Number :</b></label>
                     <span id="snumerror"></span>
-                    <input type="snum" name="snum" id="snum" onblur="snum_validation()" oninput="snum_validation()" class="form-control" placeholder="Enter Staff Number">
+                    <input type="snum" name="snum" id="snum" onblur="snum_validation()" oninput="snum_validation()" class="form-control" placeholder="Enter Staff Number (STXXXX)">
 
                     <!-- TUTOR NAME INPUT -->
 
                     <label for="name" class="form-label"><b>Tutor Name :</b></label>
                     <span id="inameerror"></span>
-                    <input type="text" name="name" id="name" onblur="name_validation()" oninput="name_validation()" class="form-control" placeholder="Enter Staff Number">
+                    <input type="text" name="name" id="name" onblur="name_validation()" oninput="name_validation()" class="form-control" placeholder="Enter Tutor Name">
 
                     <!-- TUTOR ADDRESS INPUT -->
 

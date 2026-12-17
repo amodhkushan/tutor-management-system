@@ -38,7 +38,7 @@ class tutormodel extends DBConnection
     public function deleteTutor($snum)
     {
         $query = "DELETE FROM registerform WHERE snum = ?";
-        
+
         if ($stat = $this->conn->prepare($query)) {
             $stat->bind_param("s", $snum);
             $result = $stat->execute();
@@ -46,5 +46,33 @@ class tutormodel extends DBConnection
             return $result;
         }
         return false;
+    }
+
+    public function updateTutor($snum, $name, $address, $email, $doe)
+    {
+        $query = "UPDATE registerform SET name = ?, address = ?, email = ?, DOE = ? WHERE snum = ?";
+
+        if ($stat = $this->conn->prepare($query)) {
+            $stat->bind_param("sssss", $name, $address, $email, $doe, $snum);
+            $result = $stat->execute();
+            $stat->close();
+            return $result;
+        }
+        return false;
+    }
+
+    public function getTutorById($snum)
+    {
+        $query = "SELECT * FROM registerform WHERE snum = ?";
+
+        if ($stat = $this->conn->prepare($query)) {
+            $stat->bind_param("s", $snum);
+            $stat->execute();
+            $result = $stat->get_result();
+            $tutor = $result->fetch_assoc();
+            $stat->close();
+            return $tutor;
+        }
+        return null;
     }
 }
