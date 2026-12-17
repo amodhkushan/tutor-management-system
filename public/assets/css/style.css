@@ -1,0 +1,23 @@
+.site-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+  .site-title {
+    position: static;
+    margin-right: 1rem;
+    transform: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+
+  .navbar-toggler {
+    margin-left: auto;
+  }
+}
